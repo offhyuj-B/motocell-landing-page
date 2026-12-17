@@ -1,0 +1,1587 @@
+<!DOCTYPE html>
+<html lang="pt-BR" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Motocell | Assistência Técnica Apple e Android — Santa Ifigênia, SP</title>
+    <meta name="description" content="Assistência técnica especializada Apple e Android na Santa Ifigênia. Laboratório próprio nas Lojas 51 e 52, orçamento pelo WhatsApp e estacionamento gratuito.">
+    <meta name="theme-color" content="#060913">
+    <meta property="og:title" content="Motocell | Assistência Técnica Apple e Android">
+    <meta property="og:description" content="Conserto de iPhone, iPad, Samsung, Motorola e Xiaomi na Santa Ifigênia. Peça seu orçamento pelo WhatsApp.">
+    <meta property="og:type" content="website">
+    <meta property="og:locale" content="pt_BR">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet">
+
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://unpkg.com/lucide@latest"></script>
+
+    <!-- Configuração personalizada do Tailwind -->
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        display: ['Space Grotesk', 'sans-serif'],
+                    },
+                    colors: {
+                        dark: {
+                            950: '#060913',
+                            900: '#0c1222',
+                            800: '#131c33',
+                        },
+                        cyanbrand: {
+                            400: '#38e1ff',
+                            500: '#00d2ff',
+                            600: '#00a8cc',
+                        },
+                        whats: {
+                            500: '#22c55e',
+                            600: '#16a34a',
+                        }
+                    },
+                    animation: {
+                        'float': 'float 6s ease-in-out infinite',
+                        'float-delayed': 'float 6s ease-in-out 3s infinite',
+                        'float-slow': 'float 8s ease-in-out 1.5s infinite',
+                        'marquee': 'marquee 28s linear infinite',
+                    },
+                    keyframes: {
+                        float: {
+                            '0%, 100%': { transform: 'translateY(0px)' },
+                            '50%': { transform: 'translateY(-12px)' },
+                        },
+                        marquee: {
+                            '0%': { transform: 'translateX(0%)' },
+                            '100%': { transform: 'translateX(-50%)' },
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        :root {
+            color-scheme: dark;
+            --color-background: #060913;
+            --color-surface: rgba(12, 18, 34, 0.95);
+            --color-accent: #00d2ff;
+            --color-text: #f8fafc;
+            --color-border: rgba(255, 255, 255, 0.08);
+            --space-section: clamp(5rem, 10vw, 7rem);
+            --radius-card: 1.5rem;
+            --transition-fast: 180ms ease;
+            --transition-standard: 300ms cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        /* Base */
+        html, body {
+            background-color: var(--color-background);
+            color: var(--color-text);
+            overflow-x: hidden;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        html {
+            scroll-behavior: smooth;
+            scroll-padding-top: 5rem;
+            overflow-x: hidden;
+        }
+
+        body {
+            overflow-x: hidden;
+        }
+
+        @supports (overflow-x: clip) {
+            html, body {
+                overflow-x: clip;
+            }
+        }
+
+        h1, h2, h3, h4, .font-display {
+            font-family: 'Space Grotesk', sans-serif;
+            letter-spacing: -0.025em;
+        }
+
+        button, input {
+            font: inherit;
+        }
+
+        button:focus-visible, a:focus-visible, input:focus-visible {
+            outline: 2px solid var(--color-accent);
+            outline-offset: 3px;
+        }
+
+        /* Hero background */
+        .bg-tech-grid {
+            background-size: 46px 46px;
+            background-image:
+                linear-gradient(to right, rgba(0, 210, 255, 0.04) 1px, transparent 1px),
+                linear-gradient(to bottom, rgba(0, 210, 255, 0.04) 1px, transparent 1px);
+            mask-image: radial-gradient(ellipse 85% 65% at 50% 20%, #000 50%, transparent 100%);
+            -webkit-mask-image: radial-gradient(ellipse 85% 65% at 50% 20%, #000 50%, transparent 100%);
+        }
+
+        /* Glassmorphism */
+        .glass-card {
+            background: linear-gradient(145deg, rgba(255, 255, 255, 0.045) 0%, rgba(255, 255, 255, 0.015) 100%);
+            backdrop-filter: blur(18px);
+            -webkit-backdrop-filter: blur(18px);
+            border: 1px solid var(--color-border);
+        }
+
+        .glass-header {
+            background: rgba(6, 9, 19, 0.82);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.07);
+        }
+
+        /* Interactive cards */
+        .spotlight-card {
+            position: relative;
+            overflow: hidden;
+            border-radius: var(--radius-card);
+        }
+        .spotlight-card::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: radial-gradient(
+                480px circle at var(--mouse-x, 50%) var(--mouse-y, 50%),
+                rgba(0, 210, 255, 0.14),
+                transparent 45%
+            );
+            opacity: 0;
+            transition: opacity 0.35s ease;
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        .spotlight-card:hover::before {
+            opacity: 1;
+        }
+
+        .spotlight-card > * {
+            position: relative;
+            z-index: 1;
+        }
+
+        /* Motion and reveal */
+        .reveal {
+            opacity: 0;
+            transform: translateY(26px);
+            transition: opacity 700ms cubic-bezier(0.16, 1, 0.3, 1), transform 700ms cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        .reveal.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .marquee-wrapper:hover .animate-marquee {
+            animation-play-state: paused;
+        }
+
+        /* Budget simulator */
+        .option-btn {
+            min-height: 44px;
+            transition: color var(--transition-fast), background-color var(--transition-fast), border-color var(--transition-fast), box-shadow var(--transition-fast);
+        }
+
+        .option-btn.selected {
+            background: rgba(0, 210, 255, 0.16);
+            border-color: var(--color-accent);
+            color: #ffffff;
+            box-shadow: 0 0 20px rgba(0, 210, 255, 0.22);
+        }
+
+        #model-input, #obs-input {
+            min-width: 0;
+            min-height: 48px;
+            font-size: 16px;
+        }
+
+        /* Navigation */
+        #mobile-menu {
+            background: var(--color-surface);
+            transition: max-height var(--transition-standard), opacity var(--transition-fast);
+        }
+
+        /* FAQ */
+        .faq-content {
+            display: grid;
+            grid-template-rows: 0fr;
+            transition: grid-template-rows var(--transition-standard);
+        }
+
+        .faq-item.open .faq-content {
+            grid-template-rows: 1fr;
+        }
+
+        .faq-item.open .faq-chevron {
+            transform: rotate(180deg);
+            color: var(--color-accent);
+        }
+
+        .hero-device-scene {
+            min-width: 0;
+            overflow: clip;
+        }
+
+        #servicos, #diferenciais, #localizacao {
+            padding-block: var(--space-section);
+        }
+
+        @media (max-width: 380px) {
+            .hero-device {
+                width: 220px;
+                height: 460px;
+            }
+
+            .hero-float-card {
+                transform: scale(0.88);
+            }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            *, *::before, *::after {
+                scroll-behavior: auto !important;
+                animation: none !important;
+                transition-duration: 0.01ms !important;
+            }
+
+            .reveal {
+                opacity: 1;
+                transform: none;
+            }
+        }
+    </style>
+</head>
+<body class="selection:bg-cyanbrand-500/30 selection:text-cyanbrand-400">
+
+    <!-- ==================== 1. NAVBAR FIXA ==================== -->
+    <header class="fixed top-0 left-0 right-0 z-50 glass-header">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-16 sm:h-20">
+                
+                <!-- Logo MOTOCELL -->
+                <a href="#inicio" class="flex items-center gap-2.5 group">
+                    <div class="w-9 h-9 sm:w-10 sm:h-10 rounded-xl bg-gradient-to-br from-cyanbrand-500 to-indigo-600 flex items-center justify-center shadow-lg shadow-cyanbrand-500/25 group-hover:scale-105 transition-transform">
+                        <i data-lucide="smartphone" class="w-5 h-5 text-white"></i>
+                    </div>
+                    <div class="flex flex-col">
+                        <span class="font-display font-bold text-lg sm:text-xl tracking-tight text-white leading-none">
+                            MOTO<span class="text-cyanbrand-500">CELL</span>
+                        </span>
+                        <span class="text-[10px] uppercase tracking-widest text-slate-400 font-medium mt-0.5">
+                            Apple & Android
+                        </span>
+                    </div>
+                </a>
+
+                <!-- Navegação Desktop -->
+                <nav aria-label="Navegação principal" class="hidden md:flex items-center gap-7 text-sm font-medium text-slate-300">
+                    <a href="#servicos" class="hover:text-white transition-colors">Serviços</a>
+                    <a href="#orcamento" class="hover:text-cyanbrand-400 transition-colors flex items-center gap-1.5">
+                        <span class="w-1.5 h-1.5 rounded-full bg-cyanbrand-500"></span>
+                        Orçamento
+                    </a>
+                    <a href="#diferenciais" class="hover:text-white transition-colors">Diferenciais</a>
+                    <a href="#localizacao" class="hover:text-white transition-colors">Localização</a>
+                    <a href="#faq" class="hover:text-white transition-colors">Dúvidas</a>
+                </nav>
+
+                <!-- CTA Desktop + Botão Mobile -->
+                <div class="flex items-center gap-3">
+                    <a href="https://wa.me/5511910035152"
+                       data-whatsapp-message="Olá Motocell! Vim pelo site e gostaria de um atendimento."
+                       target="_blank" 
+                       rel="noopener noreferrer"
+                       class="hidden sm:inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-whats-500 hover:bg-whats-600 text-slate-950 font-bold text-sm transition-all shadow-lg shadow-whats-500/20 hover:shadow-whats-500/40 hover:-translate-y-0.5">
+                        <i data-lucide="message-circle" class="w-4 h-4"></i>
+                        WhatsApp
+                    </a>
+
+                    <button id="menu-toggle" type="button" aria-label="Abrir menu" aria-controls="mobile-menu" aria-expanded="false" class="md:hidden p-2.5 rounded-xl glass-card text-slate-200 hover:text-white active:scale-95 transition">
+                        <i data-lucide="menu" id="icon-menu" class="w-5 h-5"></i>
+                        <i data-lucide="x" id="icon-close" class="w-5 h-5 hidden"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Menu Mobile -->
+        <nav id="mobile-menu" aria-label="Navegação mobile" aria-hidden="true" inert class="md:hidden max-h-0 opacity-0 overflow-hidden border-b border-white/10">
+            <div class="px-4 py-4 space-y-2">
+                <a href="#servicos" class="mobile-link block px-4 py-3 rounded-xl text-slate-200 hover:bg-white/5 font-medium">Serviços</a>
+                <a href="#orcamento" class="mobile-link block px-4 py-3 rounded-xl text-cyanbrand-400 bg-cyanbrand-500/10 font-semibold">Orçamento Rápido</a>
+                <a href="#diferenciais" class="mobile-link block px-4 py-3 rounded-xl text-slate-200 hover:bg-white/5 font-medium">Por que a Motocell?</a>
+                <a href="#avaliacoes" class="mobile-link block px-4 py-3 rounded-xl text-slate-200 hover:bg-white/5 font-medium">Avaliações (4,7 ★)</a>
+                <a href="#localizacao" class="mobile-link block px-4 py-3 rounded-xl text-slate-200 hover:bg-white/5 font-medium">Localização & Horários</a>
+                <a href="#faq" class="mobile-link block px-4 py-3 rounded-xl text-slate-200 hover:bg-white/5 font-medium">Perguntas Frequentes</a>
+                <div class="pt-2">
+                    <a href="https://wa.me/5511910035152"
+                       data-whatsapp-message="Olá Motocell! Vim pelo site e gostaria de um orçamento."
+                       target="_blank" 
+                       rel="noopener noreferrer"
+                       class="flex items-center justify-center gap-2 w-full py-3.5 rounded-xl bg-whats-500 text-slate-950 font-bold text-sm">
+                        <i data-lucide="message-circle" class="w-4 h-4"></i>
+                        Chamar no WhatsApp (11) 91003-5152
+                    </a>
+                </nav>
+            </div>
+        </div>
+    </header>
+
+    <main>
+        <!-- ==================== 2. HERO SECTION ==================== -->
+        <section id="inicio" class="relative pt-28 pb-16 sm:pt-36 sm:pb-24 lg:pt-40 lg:pb-28 overflow-hidden">
+            <!-- Fundo tecnológico -->
+            <div class="absolute inset-0 bg-tech-grid pointer-events-none"></div>
+            <div class="absolute -top-20 left-1/4 w-96 h-96 bg-cyanbrand-500/15 rounded-full blur-[130px] pointer-events-none"></div>
+            <div class="absolute top-1/3 -right-24 w-96 h-96 bg-indigo-600/15 rounded-full blur-[130px] pointer-events-none"></div>
+
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-8 items-center">
+                    
+                    <!-- Coluna Esquerda -->
+                    <div class="lg:col-span-7 text-center lg:text-left">
+                        <!-- Badges: Avaliação Real Google + Status Dinâmico BRT -->
+                        <div class="reveal flex flex-wrap items-center justify-center lg:justify-start gap-2.5 mb-6">
+                            <a href="#avaliacoes" class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full glass-card text-xs sm:text-sm font-medium text-slate-200 hover:border-amber-400/40 transition-colors">
+                                <span class="text-amber-400 font-bold">4,7 ★</span>
+                                <span>no Google • <strong class="text-white">427 avaliações</strong></span>
+                            </a>
+                            <div id="store-status-badge" role="status" aria-live="polite" class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full glass-card text-xs sm:text-sm font-semibold text-slate-200">
+                                <span id="status-dot" class="relative flex h-2.5 w-2.5">
+                                    <span id="status-ping" class="animate-ping absolute inline-flex h-full w-full rounded-full bg-whats-500 opacity-75"></span>
+                                    <span id="status-circle" class="relative inline-flex rounded-full h-2.5 w-2.5 bg-whats-500"></span>
+                                </span>
+                                <span id="status-text">Verificando horário...</span>
+                            </div>
+                        </div>
+
+                        <!-- Título Principal -->
+                        <h1 class="reveal font-display font-bold text-4xl sm:text-5xl lg:text-[3.5rem] leading-[1.08] text-white mb-6" style="transition-delay: 80ms;">
+                            Assistência Técnica Especializada 
+                            <span class="text-transparent bg-clip-text bg-gradient-to-r from-cyanbrand-400 via-sky-300 to-indigo-400">
+                                Apple & Android
+                            </span> 
+                            na Santa Ifigênia.
+                        </h1>
+
+                        <!-- Subtítulo -->
+                        <p class="reveal text-base sm:text-lg text-slate-400 max-w-2xl mx-auto lg:mx-0 leading-relaxed mb-8" style="transition-delay: 160ms;">
+                            Laboratório próprio nas <strong class="text-slate-200 font-semibold">Lojas 51 e 52 da R. Santa Ifigênia, 261</strong>. Conserto ágil de iPhone, iPad, Samsung, Motorola e Xiaomi com peças de alta qualidade, transparência total e estacionamento gratuito.
+                        </p>
+
+                        <!-- Botões CTA -->
+                        <div class="reveal flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-3.5 mb-9" style="transition-delay: 240ms;">
+                            <a href="#orcamento"
+                               class="w-full sm:w-auto inline-flex items-center justify-center gap-2.5 px-7 py-4 rounded-2xl bg-gradient-to-r from-cyanbrand-500 to-blue-600 hover:from-cyanbrand-400 hover:to-blue-500 text-slate-950 font-bold text-base transition-all shadow-xl shadow-cyanbrand-500/25 hover:shadow-cyanbrand-500/40 hover:-translate-y-0.5">
+                                <i data-lucide="sliders-horizontal" class="w-5 h-5"></i>
+                                Fazer Orçamento Rápido
+                            </a>
+                            <a href="https://wa.me/5511910035152"
+                               data-whatsapp-message="Olá Motocell! Gostaria de solicitar um orçamento para meu aparelho."
+                               target="_blank"
+                               rel="noopener noreferrer"
+                               class="w-full sm:w-auto inline-flex items-center justify-center gap-2.5 px-7 py-4 rounded-2xl glass-card hover:bg-whats-500/15 hover:border-whats-500/50 text-white font-semibold text-base transition-all hover:-translate-y-0.5">
+                                <i data-lucide="message-circle" class="w-5 h-5 text-whats-500"></i>
+                                Chamar no WhatsApp
+                            </a>
+                        </div>
+
+                        <!-- Mini Selos de Comodidades Reais -->
+                        <div class="reveal flex flex-wrap items-center justify-center lg:justify-start gap-x-5 gap-y-2.5 text-xs sm:text-sm text-slate-300" style="transition-delay: 320ms;">
+                            <div class="flex items-center gap-1.5">
+                                <i data-lucide="car" class="w-4 h-4 text-cyanbrand-400"></i>
+                                <span>Estacionamento Grátis</span>
+                            </div>
+                            <span class="hidden sm:inline text-slate-700">•</span>
+                            <div class="flex items-center gap-1.5">
+                                <i data-lucide="credit-card" class="w-4 h-4 text-cyanbrand-400"></i>
+                                <span>Crédito, Débito e NFC</span>
+                            </div>
+                            <span class="hidden sm:inline text-slate-700">•</span>
+                            <div class="flex items-center gap-1.5">
+                                <i data-lucide="recycle" class="w-4 h-4 text-whats-500"></i>
+                                <span>Reciclagem de Baterias</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Coluna Direita: Mockup Interativo de Smartphone -->
+                    <div class="hero-device-scene lg:col-span-5 relative flex items-center justify-center pt-6 lg:pt-0 reveal" style="transition-delay: 200ms;">
+                        <div class="absolute w-72 h-72 sm:w-80 sm:h-80 bg-gradient-to-tr from-cyanbrand-500/25 to-indigo-600/25 rounded-full blur-3xl pointer-events-none"></div>
+
+                        <!-- Smartphone CSS -->
+                        <div class="hero-device relative w-[250px] sm:w-[275px] h-[500px] sm:h-[530px] rounded-[44px] p-2.5 bg-gradient-to-b from-slate-700 via-slate-800 to-slate-900 shadow-2xl shadow-black/80 border border-white/15 animate-float">
+                            <div class="absolute -left-[3px] top-24 w-[3px] h-10 bg-slate-600 rounded-l"></div>
+                            <div class="absolute -left-[3px] top-36 w-[3px] h-12 bg-slate-600 rounded-l"></div>
+                            <div class="absolute -right-[3px] top-32 w-[3px] h-16 bg-slate-600 rounded-r"></div>
+
+                            <div class="w-full h-full rounded-[36px] bg-gradient-to-b from-[#0b152a] via-[#080d1a] to-[#050811] overflow-hidden relative flex flex-col justify-between p-5 border border-white/5">
+                                <!-- Dynamic Island -->
+                                <div class="w-24 h-6 bg-black rounded-full mx-auto flex items-center justify-end px-2.5">
+                                    <div class="w-2.5 h-2.5 rounded-full bg-slate-800 border border-slate-700"></div>
+                                </div>
+
+                                <!-- Diagnóstico em Tempo Real -->
+                                <div class="my-auto space-y-4">
+                                    <div class="text-center">
+                                        <div class="w-14 h-14 mx-auto rounded-2xl bg-cyanbrand-500/15 border border-cyanbrand-400/30 flex items-center justify-center mb-3">
+                                            <i data-lucide="cpu" class="w-7 h-7 text-cyanbrand-400"></i>
+                                        </div>
+                                        <p class="text-[10px] uppercase tracking-widest text-cyanbrand-400 font-bold">Motocell Lab • SP</p>
+                                        <h3 class="font-display font-bold text-lg text-white mt-0.5">Diagnóstico Ativo</h3>
+                                        <p class="text-xs text-slate-400 mt-0.5">Apple & Android</p>
+                                    </div>
+
+                                    <div class="space-y-2.5 pt-1">
+                                        <div class="p-2.5 rounded-xl bg-white/[0.04] border border-white/5 flex items-center justify-between">
+                                            <div class="flex items-center gap-2">
+                                                <i data-lucide="smartphone" class="w-4 h-4 text-cyanbrand-400"></i>
+                                                <span class="text-xs text-slate-300">Display OLED/LCD</span>
+                                            </div>
+                                            <span class="text-[11px] font-semibold text-whats-500">100% OK</span>
+                                        </div>
+                                        <div class="p-2.5 rounded-xl bg-white/[0.04] border border-white/5 flex items-center justify-between">
+                                            <div class="flex items-center gap-2">
+                                                <i data-lucide="battery-charging" class="w-4 h-4 text-whats-500"></i>
+                                                <span class="text-xs text-slate-300">Saúde Bateria</span>
+                                            </div>
+                                            <span class="text-[11px] font-semibold text-whats-500">100% Nova</span>
+                                        </div>
+                                        <div class="p-2.5 rounded-xl bg-white/[0.04] border border-white/5 flex items-center justify-between">
+                                            <div class="flex items-center gap-2">
+                                                <i data-lucide="shield-check" class="w-4 h-4 text-indigo-400"></i>
+                                                <span class="text-xs text-slate-300">Garantia Motocell</span>
+                                            </div>
+                                            <span class="text-[11px] font-semibold text-cyanbrand-400">Ativa</span>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <div class="w-24 h-1 bg-white/20 rounded-full mx-auto"></div>
+                            </div>
+                        </div>
+
+                        <!-- Cards Flutuantes -->
+                        <div class="hero-float-card absolute -left-2 sm:left-0 lg:-left-8 top-14 sm:top-20 glass-card px-3.5 py-2.5 rounded-2xl shadow-xl flex items-center gap-3 animate-float-delayed z-20">
+                            <div class="w-9 h-9 rounded-xl bg-cyanbrand-500/20 flex items-center justify-center shrink-0">
+                                <i data-lucide="map-pin" class="w-4 h-4 text-cyanbrand-400"></i>
+                            </div>
+                            <div>
+                                <p class="text-[10px] text-slate-400 leading-none">Santa Ifigênia, 261</p>
+                                <p class="text-xs sm:text-sm font-bold text-white mt-1">Lojas 51 e 52</p>
+                            </div>
+                        </div>
+
+                        <div class="hero-float-card absolute -right-2 sm:right-0 lg:-right-6 top-1/2 -translate-y-1/2 glass-card px-3.5 py-2.5 rounded-2xl shadow-xl flex items-center gap-3 animate-float-slow z-20">
+                            <div class="w-9 h-9 rounded-xl bg-amber-500/20 flex items-center justify-center shrink-0">
+                                <i data-lucide="star" class="w-4 h-4 text-amber-400 fill-amber-400"></i>
+                            </div>
+                            <div>
+                                <p class="text-[10px] text-slate-400 leading-none">Google Empresas</p>
+                                <p class="text-xs sm:text-sm font-bold text-white mt-1">4,7 ★ (427)</p>
+                            </div>
+                        </div>
+
+                        <div class="hero-float-card absolute left-4 sm:left-8 -bottom-3 glass-card px-4 py-2.5 rounded-2xl shadow-xl flex items-center gap-2.5 animate-float z-20">
+                            <span class="w-2.5 h-2.5 rounded-full bg-whats-500"></span>
+                            <p class="text-xs sm:text-sm font-semibold text-white">Orçamento Sem Compromisso</p>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </section>
+
+        <!-- ==================== 3. MARCAS E ESTATÍSTICAS ==================== -->
+        <section class="border-y border-white/[0.06] bg-dark-900/50">
+            <!-- Marquee de Marcas -->
+            <div class="py-5 overflow-hidden marquee-wrapper border-b border-white/[0.05]">
+                <div class="flex w-max animate-marquee">
+                    <div class="flex items-center gap-12 px-6 text-slate-400 font-display font-bold text-sm sm:text-base tracking-wide uppercase">
+                        <span class="flex items-center gap-2 hover:text-white transition-colors"><i data-lucide="smartphone" class="w-4 h-4 text-cyanbrand-400"></i> Apple iPhone & iPad</span>
+                        <span class="text-slate-700">•</span>
+                        <span class="flex items-center gap-2 hover:text-white transition-colors"><i data-lucide="smartphone" class="w-4 h-4 text-cyanbrand-400"></i> Samsung Galaxy</span>
+                        <span class="text-slate-700">•</span>
+                        <span class="flex items-center gap-2 hover:text-white transition-colors"><i data-lucide="smartphone" class="w-4 h-4 text-cyanbrand-400"></i> Motorola</span>
+                        <span class="text-slate-700">•</span>
+                        <span class="flex items-center gap-2 hover:text-white transition-colors"><i data-lucide="smartphone" class="w-4 h-4 text-cyanbrand-400"></i> Xiaomi & Redmi</span>
+                        <span class="text-slate-700">•</span>
+                        <span class="flex items-center gap-2 hover:text-white transition-colors"><i data-lucide="smartphone" class="w-4 h-4 text-cyanbrand-400"></i> Realme & Asus</span>
+                        <span class="text-slate-700">•</span>
+                    </div>
+                    <div class="flex items-center gap-12 px-6 text-slate-400 font-display font-bold text-sm sm:text-base tracking-wide uppercase" aria-hidden="true">
+                        <span class="flex items-center gap-2 hover:text-white transition-colors"><i data-lucide="smartphone" class="w-4 h-4 text-cyanbrand-400"></i> Apple iPhone & iPad</span>
+                        <span class="text-slate-700">•</span>
+                        <span class="flex items-center gap-2 hover:text-white transition-colors"><i data-lucide="smartphone" class="w-4 h-4 text-cyanbrand-400"></i> Samsung Galaxy</span>
+                        <span class="text-slate-700">•</span>
+                        <span class="flex items-center gap-2 hover:text-white transition-colors"><i data-lucide="smartphone" class="w-4 h-4 text-cyanbrand-400"></i> Motorola</span>
+                        <span class="text-slate-700">•</span>
+                        <span class="flex items-center gap-2 hover:text-white transition-colors"><i data-lucide="smartphone" class="w-4 h-4 text-cyanbrand-400"></i> Xiaomi & Redmi</span>
+                        <span class="text-slate-700">•</span>
+                        <span class="flex items-center gap-2 hover:text-white transition-colors"><i data-lucide="smartphone" class="w-4 h-4 text-cyanbrand-400"></i> Realme & Asus</span>
+                        <span class="text-slate-700">•</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Estatísticas Animadas -->
+            <div id="stats-section" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10">
+                <div class="grid grid-cols-2 lg:grid-cols-4 gap-5">
+                    <div class="reveal glass-card rounded-2xl p-5 sm:p-6 text-center">
+                        <p class="font-display font-bold text-3xl sm:text-4xl text-amber-400 flex items-center justify-center gap-1.5">
+                            <span class="counter" data-target="4.7" data-decimals="1">0,0</span>
+                            <i data-lucide="star" class="w-6 h-6 fill-amber-400"></i>
+                        </p>
+                        <p class="text-xs sm:text-sm text-slate-400 mt-1.5">Nota no Google Empresas</p>
+                    </div>
+                    <div class="reveal glass-card rounded-2xl p-5 sm:p-6 text-center" style="transition-delay: 80ms;">
+                        <p class="font-display font-bold text-3xl sm:text-4xl text-white">
+                            +<span class="counter" data-target="427" data-decimals="0">0</span>
+                        </p>
+                        <p class="text-xs sm:text-sm text-slate-400 mt-1.5">Clientes avaliados no Google</p>
+                    </div>
+                    <div class="reveal glass-card rounded-2xl p-5 sm:p-6 text-center" style="transition-delay: 160ms;">
+                        <p class="font-display font-bold text-2xl sm:text-3xl text-cyanbrand-400 leading-tight py-1">
+                            Lojas 51 e 52
+                        </p>
+                        <p class="text-xs sm:text-sm text-slate-400 mt-1">R. Santa Ifigênia, 261</p>
+                    </div>
+                    <div class="reveal glass-card rounded-2xl p-5 sm:p-6 text-center" style="transition-delay: 240ms;">
+                        <p class="font-display font-bold text-2xl sm:text-3xl text-whats-500 leading-tight py-1">
+                            Garantia Real
+                        </p>
+                        <p class="text-xs sm:text-sm text-slate-400 mt-1">Em peças e mão de obra</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==================== 4. SERVIÇOS ESPECIALIZADOS ==================== -->
+        <section id="servicos" class="py-20 sm:py-28">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                
+                <div class="max-w-2xl mx-auto text-center mb-14 reveal">
+                    <span class="inline-block px-3.5 py-1 rounded-full bg-cyanbrand-500/10 border border-cyanbrand-500/25 text-cyanbrand-400 text-xs font-bold uppercase tracking-wider mb-4">
+                        Laboratório Especializado
+                    </span>
+                    <h2 class="font-display font-bold text-3xl sm:text-4xl text-white mb-4">
+                        Serviços para Apple e Android
+                    </h2>
+                    <p class="text-slate-400 text-base sm:text-lg">
+                        Clique no serviço desejado para selecioná-lo automaticamente no nosso simulador de orçamento rápido.
+                    </p>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5 sm:gap-6">
+                    
+                    <!-- Serviço 1: Troca de Tela -->
+                    <div class="reveal spotlight-card glass-card rounded-3xl p-6 sm:p-7 flex flex-col justify-between group hover:border-cyanbrand-500/40 transition-colors">
+                        <div>
+                            <div class="flex items-center justify-between mb-5">
+                                <div class="w-12 h-12 rounded-2xl bg-cyanbrand-500/15 border border-cyanbrand-500/25 flex items-center justify-center text-cyanbrand-400 group-hover:scale-110 transition-transform">
+                                    <i data-lucide="smartphone" class="w-6 h-6"></i>
+                                </div>
+                                <span class="px-3 py-1 rounded-full bg-white/5 border border-white/10 text-[11px] font-medium text-cyanbrand-400">
+                                    Reparo Rápido
+                                </span>
+                            </div>
+                            <h3 class="font-display font-bold text-xl text-white mb-2.5">Troca de Tela / Display</h3>
+                            <p class="text-slate-400 text-sm leading-relaxed mb-6">
+                                Tela trincada, com listras, manchada ou sem touch? Substituímos o display mantendo fidelidade de cores, brilho e resposta original.
+                            </p>
+                        </div>
+                        <button type="button" data-select-service="Troca de Tela" class="w-full py-3 px-4 rounded-xl bg-white/[0.04] hover:bg-cyanbrand-500 text-slate-200 hover:text-slate-950 font-semibold text-sm flex items-center justify-center gap-2 transition-all border border-white/10 hover:border-cyanbrand-500">
+                            Orçar Troca de Tela
+                            <i data-lucide="arrow-right" class="w-4 h-4"></i>
+                        </button>
+                    </div>
+
+                    <!-- Serviço 2: Troca de Bateria -->
+                    <div class="reveal spotlight-card glass-card rounded-3xl p-6 sm:p-7 flex flex-col justify-between group hover:border-cyanbrand-500/40 transition-colors" style="transition-delay: 80ms;">
+                        <div>
+                            <div class="flex items-center justify-between mb-5">
+                                <div class="w-12 h-12 rounded-2xl bg-whats-500/15 border border-whats-500/25 flex items-center justify-center text-whats-500 group-hover:scale-110 transition-transform">
+                                    <i data-lucide="battery-charging" class="w-6 h-6"></i>
+                                </div>
+                                <span class="px-3 py-1 rounded-full bg-whats-500/10 border border-whats-500/25 text-[11px] font-medium text-whats-500">
+                                    Descarte Sustentável
+                                </span>
+                            </div>
+                            <h3 class="font-display font-bold text-xl text-white mb-2.5">Troca de Bateria</h3>
+                            <p class="text-slate-400 text-sm leading-relaxed mb-6">
+                                Celular descarregando rápido ou bateria estufada? Instalamos baterias novas de alta performance e fazemos a reciclagem consciente da peça antiga.
+                            </p>
+                        </div>
+                        <button type="button" data-select-service="Troca de Bateria" class="w-full py-3 px-4 rounded-xl bg-white/[0.04] hover:bg-cyanbrand-500 text-slate-200 hover:text-slate-950 font-semibold text-sm flex items-center justify-center gap-2 transition-all border border-white/10 hover:border-cyanbrand-500">
+                            Orçar Troca de Bateria
+                            <i data-lucide="arrow-right" class="w-4 h-4"></i>
+                        </button>
+                    </div>
+
+                    <!-- Serviço 3: Conector de Carga -->
+                    <div class="reveal spotlight-card glass-card rounded-3xl p-6 sm:p-7 flex flex-col justify-between group hover:border-cyanbrand-500/40 transition-colors" style="transition-delay: 160ms;">
+                        <div>
+                            <div class="flex items-center justify-between mb-5">
+                                <div class="w-12 h-12 rounded-2xl bg-amber-500/15 border border-amber-500/25 flex items-center justify-center text-amber-400 group-hover:scale-110 transition-transform">
+                                    <i data-lucide="plug-zap" class="w-6 h-6"></i>
+                                </div>
+                                <span class="px-3 py-1 rounded-full bg-white/5 border border-white/10 text-[11px] font-medium text-amber-300">
+                                    Lightning & USB-C
+                                </span>
+                            </div>
+                            <h3 class="font-display font-bold text-xl text-white mb-2.5">Conector de Carga</h3>
+                            <p class="text-slate-400 text-sm leading-relaxed mb-6">
+                                Mau contato no cabo, carregamento lento ou parou de carregar? Realizamos limpeza técnica especializada ou substituição completa do conector.
+                            </p>
+                        </div>
+                        <button type="button" data-select-service="Conector de Carga" class="w-full py-3 px-4 rounded-xl bg-white/[0.04] hover:bg-cyanbrand-500 text-slate-200 hover:text-slate-950 font-semibold text-sm flex items-center justify-center gap-2 transition-all border border-white/10 hover:border-cyanbrand-500">
+                            Orçar Conector
+                            <i data-lucide="arrow-right" class="w-4 h-4"></i>
+                        </button>
+                    </div>
+
+                    <!-- Serviço 4: Reparo Avançado em Placa -->
+                    <div class="reveal spotlight-card glass-card rounded-3xl p-6 sm:p-7 flex flex-col justify-between group hover:border-cyanbrand-500/40 transition-colors">
+                        <div>
+                            <div class="flex items-center justify-between mb-5">
+                                <div class="w-12 h-12 rounded-2xl bg-indigo-500/15 border border-indigo-500/25 flex items-center justify-center text-indigo-400 group-hover:scale-110 transition-transform">
+                                    <i data-lucide="cpu" class="w-6 h-6"></i>
+                                </div>
+                                <span class="px-3 py-1 rounded-full bg-white/5 border border-white/10 text-[11px] font-medium text-indigo-300">
+                                    Microsoldagem
+                                </span>
+                            </div>
+                            <h3 class="font-display font-bold text-xl text-white mb-2.5">Reparo Avançado em Placa</h3>
+                            <p class="text-slate-400 text-sm leading-relaxed mb-6">
+                                Aparelho não liga, sem sinal de rede, sem Wi-Fi ou em curto? Nosso laboratório executa reparos de alta complexidade em placas-mãe.
+                            </p>
+                        </div>
+                        <button type="button" data-select-service="Reparo de Placa" class="w-full py-3 px-4 rounded-xl bg-white/[0.04] hover:bg-cyanbrand-500 text-slate-200 hover:text-slate-950 font-semibold text-sm flex items-center justify-center gap-2 transition-all border border-white/10 hover:border-cyanbrand-500">
+                            Orçar Reparo em Placa
+                            <i data-lucide="arrow-right" class="w-4 h-4"></i>
+                        </button>
+                    </div>
+
+                    <!-- Serviço 5: Vidro Traseiro e Câmeras -->
+                    <div class="reveal spotlight-card glass-card rounded-3xl p-6 sm:p-7 flex flex-col justify-between group hover:border-cyanbrand-500/40 transition-colors" style="transition-delay: 80ms;">
+                        <div>
+                            <div class="flex items-center justify-between mb-5">
+                                <div class="w-12 h-12 rounded-2xl bg-sky-500/15 border border-sky-500/25 flex items-center justify-center text-sky-400 group-hover:scale-110 transition-transform">
+                                    <i data-lucide="camera" class="w-6 h-6"></i>
+                                </div>
+                                <span class="px-3 py-1 rounded-full bg-white/5 border border-white/10 text-[11px] font-medium text-sky-300">
+                                    Acabamento Original
+                                </span>
+                            </div>
+                            <h3 class="font-display font-bold text-xl text-white mb-2.5">Vidro Traseiro & Câmeras</h3>
+                            <p class="text-slate-400 text-sm leading-relaxed mb-6">
+                                Tampa traseira quebrada, lente arranhada ou câmera tremendo/sem foco? Trocamos com precisão para deixar seu aparelho impecável novamente.
+                            </p>
+                        </div>
+                        <button type="button" data-select-service="Câmera / Vidro Traseiro" class="w-full py-3 px-4 rounded-xl bg-white/[0.04] hover:bg-cyanbrand-500 text-slate-200 hover:text-slate-950 font-semibold text-sm flex items-center justify-center gap-2 transition-all border border-white/10 hover:border-cyanbrand-500">
+                            Orçar Vidro / Câmera
+                            <i data-lucide="arrow-right" class="w-4 h-4"></i>
+                        </button>
+                    </div>
+
+                    <!-- Serviço 6: Limpeza, Desoxidação e Software -->
+                    <div class="reveal spotlight-card glass-card rounded-3xl p-6 sm:p-7 flex flex-col justify-between group hover:border-cyanbrand-500/40 transition-colors" style="transition-delay: 160ms;">
+                        <div>
+                            <div class="flex items-center justify-between mb-5">
+                                <div class="w-12 h-12 rounded-2xl bg-rose-500/15 border border-rose-500/25 flex items-center justify-center text-rose-400 group-hover:scale-110 transition-transform">
+                                    <i data-lucide="droplets" class="w-6 h-6"></i>
+                                </div>
+                                <span class="px-3 py-1 rounded-full bg-white/5 border border-white/10 text-[11px] font-medium text-rose-300">
+                                    Banho Químico & Sistema
+                                </span>
+                            </div>
+                            <h3 class="font-display font-bold text-xl text-white mb-2.5">Desoxidação & Software</h3>
+                            <p class="text-slate-400 text-sm leading-relaxed mb-6">
+                                Celular caiu na água, travou na tela da maçã/logo ou precisa de atualização? Fazemos desoxidação técnica e recuperação de sistema.
+                            </p>
+                        </div>
+                        <button type="button" data-select-service="Diagnóstico Geral" class="w-full py-3 px-4 rounded-xl bg-white/[0.04] hover:bg-cyanbrand-500 text-slate-200 hover:text-slate-950 font-semibold text-sm flex items-center justify-center gap-2 transition-all border border-white/10 hover:border-cyanbrand-500">
+                            Solicitar Diagnóstico
+                            <i data-lucide="arrow-right" class="w-4 h-4"></i>
+                        </button>
+                    </div>
+
+                </div>
+            </div>
+        </section>
+
+        <!-- ==================== 5. SIMULADOR DE ORÇAMENTO RÁPIDO ==================== -->
+        <section id="orcamento" class="py-20 sm:py-28 relative">
+            <div class="absolute inset-0 bg-gradient-to-b from-transparent via-cyanbrand-500/[0.04] to-transparent pointer-events-none"></div>
+
+            <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+                <div class="reveal glass-card rounded-[32px] p-6 sm:p-10 lg:p-12 border border-cyanbrand-500/25 shadow-2xl shadow-cyanbrand-500/10">
+                    
+                    <div class="text-center max-w-2xl mx-auto mb-10">
+                        <span class="inline-flex items-center gap-1.5 px-3.5 py-1 rounded-full bg-whats-500/15 border border-whats-500/30 text-whats-500 text-xs font-bold uppercase tracking-wider mb-3">
+                            <i data-lucide="zap" class="w-3.5 h-3.5"></i>
+                            Direto para o WhatsApp (11) 91003-5152
+                        </span>
+                        <h2 class="font-display font-bold text-3xl sm:text-4xl text-white mb-3">
+                            Simulador de Orçamento Rápido
+                        </h2>
+                        <p class="text-slate-400 text-sm sm:text-base">
+                            Monte sua solicitação em segundos e envie a mensagem já formatada para nossa equipe técnica na Santa Ifigênia.
+                        </p>
+                    </div>
+
+                    <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+                        
+                        <!-- Passos 1, 2 e 3 -->
+                        <div class="lg:col-span-7 space-y-6">
+                            
+                            <!-- Passo 1: Marca -->
+                            <div>
+                                <label class="flex items-center gap-2 text-sm font-semibold text-white mb-3">
+                                    <span class="w-6 h-6 rounded-full bg-cyanbrand-500 text-slate-950 text-xs font-bold flex items-center justify-center">1</span>
+                                    Escolha a marca do aparelho
+                                </label>
+                                <div id="brand-options" class="flex flex-wrap gap-2.5">
+                                    <button type="button" data-brand="Apple / iPhone" aria-pressed="true" class="option-btn selected px-4 py-2.5 rounded-xl bg-white/[0.04] border border-white/10 text-sm font-medium text-slate-300 hover:border-white/25">Apple / iPhone</button>
+                                    <button type="button" data-brand="Samsung" aria-pressed="false" class="option-btn px-4 py-2.5 rounded-xl bg-white/[0.04] border border-white/10 text-sm font-medium text-slate-300 hover:border-white/25">Samsung</button>
+                                    <button type="button" data-brand="Motorola" aria-pressed="false" class="option-btn px-4 py-2.5 rounded-xl bg-white/[0.04] border border-white/10 text-sm font-medium text-slate-300 hover:border-white/25">Motorola</button>
+                                    <button type="button" data-brand="Xiaomi" aria-pressed="false" class="option-btn px-4 py-2.5 rounded-xl bg-white/[0.04] border border-white/10 text-sm font-medium text-slate-300 hover:border-white/25">Xiaomi</button>
+                                    <button type="button" data-brand="Outro" aria-pressed="false" class="option-btn px-4 py-2.5 rounded-xl bg-white/[0.04] border border-white/10 text-sm font-medium text-slate-300 hover:border-white/25">Outro</button>
+                                </div>
+                            </div>
+
+                            <!-- Passo 2: Serviço -->
+                            <div>
+                                <label class="flex items-center gap-2 text-sm font-semibold text-white mb-3">
+                                    <span class="w-6 h-6 rounded-full bg-cyanbrand-500 text-slate-950 text-xs font-bold flex items-center justify-center">2</span>
+                                    Qual serviço ou problema?
+                                </label>
+                                <div id="service-options" class="grid grid-cols-2 sm:grid-cols-3 gap-2.5">
+                                    <button type="button" data-service="Troca de Tela" aria-pressed="true" class="option-btn selected px-3.5 py-3 rounded-xl bg-white/[0.04] border border-white/10 text-xs sm:text-sm font-medium text-slate-300 hover:border-white/25 text-left">Troca de Tela</button>
+                                    <button type="button" data-service="Troca de Bateria" aria-pressed="false" class="option-btn px-3.5 py-3 rounded-xl bg-white/[0.04] border border-white/10 text-xs sm:text-sm font-medium text-slate-300 hover:border-white/25 text-left">Troca de Bateria</button>
+                                    <button type="button" data-service="Conector de Carga" aria-pressed="false" class="option-btn px-3.5 py-3 rounded-xl bg-white/[0.04] border border-white/10 text-xs sm:text-sm font-medium text-slate-300 hover:border-white/25 text-left">Conector de Carga</button>
+                                    <button type="button" data-service="Reparo de Placa" aria-pressed="false" class="option-btn px-3.5 py-3 rounded-xl bg-white/[0.04] border border-white/10 text-xs sm:text-sm font-medium text-slate-300 hover:border-white/25 text-left">Reparo de Placa</button>
+                                    <button type="button" data-service="Câmera / Vidro Traseiro" aria-pressed="false" class="option-btn px-3.5 py-3 rounded-xl bg-white/[0.04] border border-white/10 text-xs sm:text-sm font-medium text-slate-300 hover:border-white/25 text-left">Câmera / Vidro</button>
+                                    <button type="button" data-service="Diagnóstico Geral" aria-pressed="false" class="option-btn px-3.5 py-3 rounded-xl bg-white/[0.04] border border-white/10 text-xs sm:text-sm font-medium text-slate-300 hover:border-white/25 text-left">Diagnóstico Geral</button>
+                                </div>
+                            </div>
+
+                            <!-- Passo 3: Modelo e Observação -->
+                            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                                <div>
+                                    <label for="model-input" class="flex items-center gap-2 text-sm font-semibold text-white mb-2.5">
+                                        <span class="w-6 h-6 rounded-full bg-cyanbrand-500 text-slate-950 text-xs font-bold flex items-center justify-center">3</span>
+                                        Modelo do aparelho
+                                    </label>
+                                    <input type="text" autocomplete="off"
+                                           id="model-input" 
+                                           placeholder="Ex: iPhone 14 Pro, Galaxy S23..."
+                                           class="w-full px-4 py-3 rounded-xl bg-dark-950/80 border border-white/10 text-white placeholder-slate-500 text-sm focus:outline-none focus:border-cyanbrand-400 focus:ring-2 focus:ring-cyanbrand-500/20 transition-all">
+                                </div>
+                                <div>
+                                    <label for="obs-input" class="flex items-center gap-2 text-sm font-semibold text-white mb-2.5">
+                                        Observação <span class="text-slate-500 font-normal text-xs">(opcional)</span>
+                                    </label>
+                                    <input type="text" autocomplete="off"
+                                           id="obs-input" 
+                                           placeholder="Ex: Caiu hoje, touch ainda funciona..."
+                                           class="w-full px-4 py-3 rounded-xl bg-dark-950/80 border border-white/10 text-white placeholder-slate-500 text-sm focus:outline-none focus:border-cyanbrand-400 focus:ring-2 focus:ring-cyanbrand-500/20 transition-all">
+                                </div>
+                            </div>
+
+                        </div>
+
+                        <!-- Prévia ao Vivo Estilo WhatsApp -->
+                        <div class="lg:col-span-5 bg-dark-950/85 rounded-2xl p-5 sm:p-6 border border-white/10 flex flex-col justify-between h-full">
+                            <div>
+                                <div class="flex items-center justify-between mb-4 pb-3 border-b border-white/10">
+                                    <div class="flex items-center gap-2.5">
+                                        <div class="w-8 h-8 rounded-full bg-whats-500/20 flex items-center justify-center">
+                                            <i data-lucide="message-circle" class="w-4 h-4 text-whats-500"></i>
+                                        </div>
+                                        <div>
+                                            <p class="text-xs font-bold text-white">Motocell • WhatsApp</p>
+                                            <p class="text-[11px] text-slate-400">(11) 91003-5152</p>
+                                        </div>
+                                    </div>
+                                    <span class="w-2 h-2 rounded-full bg-whats-500"></span>
+                                </div>
+
+                                <div class="bg-[#0b2e1f] border border-whats-500/25 rounded-2xl rounded-tr-sm p-4 text-sm text-slate-100 leading-relaxed mb-6 shadow-inner">
+                                    <p id="message-preview" aria-live="polite" class="whitespace-pre-line break-words"></p>
+                                    <div class="text-[10px] text-emerald-300/70 text-right mt-2 flex items-center justify-end gap-1">
+                                        Agora <i data-lucide="check-check" class="w-3.5 h-3.5 text-cyanbrand-400"></i>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <a id="whatsapp-submit-btn"
+                               href="https://wa.me/5511910035152"
+                               target="_blank"
+                               rel="noopener noreferrer"
+                               data-toast="Abrindo WhatsApp com seu orçamento pronto!"
+                               class="w-full py-4 px-6 rounded-2xl bg-gradient-to-r from-whats-500 to-emerald-400 hover:from-whats-600 hover:to-emerald-500 text-slate-950 font-extrabold text-sm sm:text-base flex items-center justify-center gap-2.5 transition-all shadow-xl shadow-whats-500/25 hover:shadow-whats-500/40 hover:-translate-y-0.5">
+                                <i data-lucide="send" class="w-5 h-5"></i>
+                                Enviar Orçamento no WhatsApp
+                            </a>
+                        </div>
+
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==================== 6. POR QUE A MOTOCELL? (COMODIDADES REAIS) ==================== -->
+        <section id="diferenciais" class="py-20 sm:py-24">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                
+                <div class="max-w-2xl mx-auto text-center mb-14 reveal">
+                    <span class="inline-block px-3.5 py-1 rounded-full bg-indigo-500/15 border border-indigo-400/25 text-indigo-300 text-xs font-bold uppercase tracking-wider mb-4">
+                        Estrutura Completa
+                    </span>
+                    <h2 class="font-display font-bold text-3xl sm:text-4xl text-white mb-4">
+                        Por que escolher a Motocell?
+                    </h2>
+                    <p class="text-slate-400 text-base">
+                        Conforto, segurança e estrutura real pensada para facilitar o seu atendimento no centro de São Paulo.
+                    </p>
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
+                    
+                    <div class="reveal glass-card rounded-2xl p-6 hover:border-cyanbrand-500/30 transition-colors">
+                        <div class="w-11 h-11 rounded-xl bg-cyanbrand-500/15 flex items-center justify-center text-cyanbrand-400 mb-4">
+                            <i data-lucide="car" class="w-5 h-5"></i>
+                        </div>
+                        <h3 class="font-display font-bold text-lg text-white mb-2">Estacionamento Gratuito</h3>
+                        <p class="text-sm text-slate-400 leading-relaxed">Venha de carro com tranquilidade: contamos com garagem/estacionamento gratuito para nossos clientes.</p>
+                    </div>
+
+                    <div class="reveal glass-card rounded-2xl p-6 hover:border-cyanbrand-500/30 transition-colors" style="transition-delay: 80ms;">
+                        <div class="w-11 h-11 rounded-xl bg-whats-500/15 flex items-center justify-center text-whats-500 mb-4">
+                            <i data-lucide="credit-card" class="w-5 h-5"></i>
+                        </div>
+                        <h3 class="font-display font-bold text-lg text-white mb-2">Pagamento Facilitado</h3>
+                        <p class="text-sm text-slate-400 leading-relaxed">Aceitamos Cartão de Crédito, Débito e pagamentos por Aproximação (NFC) com agilidade e segurança.</p>
+                    </div>
+
+                    <div class="reveal glass-card rounded-2xl p-6 hover:border-cyanbrand-500/30 transition-colors" style="transition-delay: 160ms;">
+                        <div class="w-11 h-11 rounded-xl bg-indigo-500/15 flex items-center justify-center text-indigo-400 mb-4">
+                            <i data-lucide="accessibility" class="w-5 h-5"></i>
+                        </div>
+                        <h3 class="font-display font-bold text-lg text-white mb-2">Acessibilidade Total</h3>
+                        <p class="text-sm text-slate-400 leading-relaxed">Entrada com acessibilidade preparada para cadeirantes, garantindo conforto para todos os visitantes.</p>
+                    </div>
+
+                    <div class="reveal glass-card rounded-2xl p-6 hover:border-cyanbrand-500/30 transition-colors">
+                        <div class="w-11 h-11 rounded-xl bg-emerald-500/15 flex items-center justify-center text-emerald-400 mb-4">
+                            <i data-lucide="recycle" class="w-5 h-5"></i>
+                        </div>
+                        <h3 class="font-display font-bold text-lg text-white mb-2">Reciclagem de Baterias</h3>
+                        <p class="text-sm text-slate-400 leading-relaxed">Compromisso ambiental real: fazemos o descarte e reciclagem consciente de baterias usadas.</p>
+                    </div>
+
+                    <div class="reveal glass-card rounded-2xl p-6 hover:border-cyanbrand-500/30 transition-colors" style="transition-delay: 80ms;">
+                        <div class="w-11 h-11 rounded-xl bg-amber-500/15 flex items-center justify-center text-amber-400 mb-4">
+                            <i data-lucide="store" class="w-5 h-5"></i>
+                        </div>
+                        <h3 class="font-display font-bold text-lg text-white mb-2">Lojas 51 e 52 na Santa Ifigênia</h3>
+                        <p class="text-sm text-slate-400 leading-relaxed">Atendimento presencial direto em ponto tradicional de tecnologia: R. Santa Ifigênia, 261.</p>
+                    </div>
+
+                    <div class="reveal glass-card rounded-2xl p-6 hover:border-cyanbrand-500/30 transition-colors" style="transition-delay: 160ms;">
+                        <div class="w-11 h-11 rounded-xl bg-sky-500/15 flex items-center justify-center text-sky-400 mb-4">
+                            <i data-lucide="award" class="w-5 h-5"></i>
+                        </div>
+                        <h3 class="font-display font-bold text-lg text-white mb-2">Especialistas Apple & Android</h3>
+                        <p class="text-sm text-slate-400 leading-relaxed">Técnicos qualificados para iPhone, iPad, Samsung, Motorola, Xiaomi e demais marcas do mercado.</p>
+                    </div>
+
+                </div>
+            </div>
+        </section>
+
+        <!-- ==================== 7. PROVA SOCIAL / GOOGLE EMPRESAS ==================== -->
+        <section id="avaliacoes" class="py-20 sm:py-24 bg-dark-900/45 border-y border-white/[0.05]">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                
+                <div class="reveal flex flex-col md:flex-row items-center justify-between gap-6 mb-12">
+                    <div class="text-center md:text-left">
+                        <div class="inline-flex items-center gap-2.5 px-4 py-1.5 rounded-full bg-white/5 border border-white/10 mb-4">
+                            <svg class="w-4 h-4" viewBox="0 0 24 24">
+                                <path fill="#4285F4" d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z"/>
+                                <path fill="#34A853" d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z"/>
+                                <path fill="#FBBC05" d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.07H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.93l2.85-2.22.81-.62z"/>
+                                <path fill="#EA4335" d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.07l3.66 2.84c.87-2.6 3.3-4.53 6.16-4.53z"/>
+                            </svg>
+                            <span class="text-xs font-semibold text-slate-200">Google Empresas Verificado</span>
+                        </div>
+                        <h2 class="font-display font-bold text-3xl sm:text-4xl text-white">
+                            4,7 ★ baseado em 427 avaliações
+                        </h2>
+                    </div>
+
+                    <div class="flex items-center gap-5 glass-card px-5 py-3.5 rounded-2xl">
+                        <div>
+                            <div class="flex items-center gap-1 text-amber-400">
+                                <i data-lucide="star" class="w-4 h-4 fill-amber-400"></i>
+                                <i data-lucide="star" class="w-4 h-4 fill-amber-400"></i>
+                                <i data-lucide="star" class="w-4 h-4 fill-amber-400"></i>
+                                <i data-lucide="star" class="w-4 h-4 fill-amber-400"></i>
+                                <i data-lucide="star" class="w-4 h-4 fill-amber-400"></i>
+                            </div>
+                            <p class="text-xs text-slate-400 mt-1"><strong class="text-white text-sm">4,7 / 5,0</strong> • 427 avaliações</p>
+                        </div>
+                        <a href="https://www.google.com/maps/place/Assist%C3%AAncia+T%C3%A9cnica+apple+e+android.+-+Motocell/@-23.5396645,-46.6386122,17z" 
+                           target="_blank" 
+                           rel="noopener noreferrer"
+                           class="px-4 py-2 rounded-xl bg-white/10 hover:bg-white/15 text-xs font-semibold text-white transition-colors">
+                            Ver no Google
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Cards de Depoimentos Ilustrativos -->
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                    <div class="reveal glass-card rounded-3xl p-6 flex flex-col justify-between">
+                        <div>
+                            <div class="flex items-center gap-1 text-amber-400 mb-4">
+                                <i data-lucide="star" class="w-4 h-4 fill-amber-400"></i>
+                                <i data-lucide="star" class="w-4 h-4 fill-amber-400"></i>
+                                <i data-lucide="star" class="w-4 h-4 fill-amber-400"></i>
+                                <i data-lucide="star" class="w-4 h-4 fill-amber-400"></i>
+                                <i data-lucide="star" class="w-4 h-4 fill-amber-400"></i>
+                            </div>
+                            <p class="text-slate-300 text-sm leading-relaxed mb-6">
+                                "Excelente atendimento na Santa Ifigênia! Trocaram a tela do meu iPhone super rápido e o preço foi super justo. O fato de ter estacionamento gratuito facilitou muito."
+                            </p>
+                        </div>
+                        <div class="flex items-center gap-3 pt-4 border-t border-white/10">
+                            <div class="w-10 h-10 rounded-full bg-cyanbrand-500/20 text-cyanbrand-400 font-bold flex items-center justify-center text-sm">RM</div>
+                            <div>
+                                <p class="text-sm font-semibold text-white">Rodrigo Martins</p>
+                                <p class="text-xs text-slate-400">Cliente Motocell</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="reveal glass-card rounded-3xl p-6 flex flex-col justify-between" style="transition-delay: 100ms;">
+                        <div>
+                            <div class="flex items-center gap-1 text-amber-400 mb-4">
+                                <i data-lucide="star" class="w-4 h-4 fill-amber-400"></i>
+                                <i data-lucide="star" class="w-4 h-4 fill-amber-400"></i>
+                                <i data-lucide="star" class="w-4 h-4 fill-amber-400"></i>
+                                <i data-lucide="star" class="w-4 h-4 fill-amber-400"></i>
+                                <i data-lucide="star" class="w-4 h-4 fill-amber-400"></i>
+                            </div>
+                            <p class="text-slate-300 text-sm leading-relaxed mb-6">
+                                "Levei meu Samsung que não carregava mais. Fizeram o orçamento pelo WhatsApp, cheguei nas lojas 51 e 52 e resolveram no mesmo dia com transparência total."
+                            </p>
+                        </div>
+                        <div class="flex items-center gap-3 pt-4 border-t border-white/10">
+                            <div class="w-10 h-10 rounded-full bg-whats-500/20 text-whats-500 font-bold flex items-center justify-center text-sm">FS</div>
+                            <div>
+                                <p class="text-sm font-semibold text-white">Fernanda Silva</p>
+                                <p class="text-xs text-slate-400">Cliente Motocell</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="reveal glass-card rounded-3xl p-6 flex flex-col justify-between" style="transition-delay: 200ms;">
+                        <div>
+                            <div class="flex items-center gap-1 text-amber-400 mb-4">
+                                <i data-lucide="star" class="w-4 h-4 fill-amber-400"></i>
+                                <i data-lucide="star" class="w-4 h-4 fill-amber-400"></i>
+                                <i data-lucide="star" class="w-4 h-4 fill-amber-400"></i>
+                                <i data-lucide="star" class="w-4 h-4 fill-amber-400"></i>
+                                <i data-lucide="star" class="w-4 h-4 fill-amber-400"></i>
+                            </div>
+                            <p class="text-slate-300 text-sm leading-relaxed mb-6">
+                                "Troquei a bateria do meu aparelho e voltou a durar o dia todo. Equipe muito educada, ambiente acessível e pagamento super prático por aproximação."
+                            </p>
+                        </div>
+                        <div class="flex items-center gap-3 pt-4 border-t border-white/10">
+                            <div class="w-10 h-10 rounded-full bg-indigo-500/20 text-indigo-400 font-bold flex items-center justify-center text-sm">CA</div>
+                            <div>
+                                <p class="text-sm font-semibold text-white">Carlos Almeida</p>
+                                <p class="text-xs text-slate-400">Cliente Motocell</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <p class="text-center text-[11px] text-slate-500 mt-6">
+                    * Depoimentos ilustrativos — na versão final podem ser sincronizados diretamente com os comentários reais do seu Google Empresas.
+                </p>
+
+            </div>
+        </section>
+
+        <!-- ==================== 8. LOCALIZAÇÃO E HORÁRIOS ==================== -->
+        <section id="localizacao" class="py-20 sm:py-28">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="reveal glass-card rounded-[32px] overflow-hidden grid grid-cols-1 lg:grid-cols-12">
+                    
+                    <!-- Informações Reais da Loja -->
+                    <div class="lg:col-span-6 p-7 sm:p-10 lg:p-12 flex flex-col justify-center">
+                        <span class="inline-block w-fit px-3.5 py-1 rounded-full bg-cyanbrand-500/10 border border-cyanbrand-500/25 text-cyanbrand-400 text-xs font-bold uppercase tracking-wider mb-4">
+                            Visite Nossa Loja
+                        </span>
+                        <h2 class="font-display font-bold text-3xl sm:text-4xl text-white mb-6">
+                            Localização & Horários
+                        </h2>
+
+                        <div class="space-y-5 mb-8">
+                            <!-- Endereço Exato + Botão Copiar -->
+                            <div class="flex items-start gap-3.5">
+                                <div class="w-10 h-10 rounded-xl bg-white/5 border border-white/10 flex items-center justify-center text-cyanbrand-400 shrink-0 mt-0.5">
+                                    <i data-lucide="map-pin" class="w-5 h-5"></i>
+                                </div>
+                                <div class="flex-1">
+                                    <p class="text-sm font-semibold text-white">Endereço</p>
+                                    <p id="address-text" class="text-sm text-slate-300 mt-0.5 leading-relaxed">
+                                        R. Santa Ifigênia, 261 - Lojas 51 e 52, Centro Histórico de São Paulo - SP, CEP 01207-001
+                                    </p>
+                                    <button type="button" data-copy-address class="mt-2 inline-flex min-h-11 items-center gap-1.5 text-xs font-semibold text-cyanbrand-400 hover:text-cyanbrand-300 transition-colors" aria-label="Copiar endereço R. Santa Ifigênia, 261 - Lojas 51 e 52">
+                                        <i data-lucide="copy" class="w-3.5 h-3.5"></i>
+                                        Copiar Endereço
+                                    </button>
+                                </div>
+                            </div>
+
+                            <!-- Horário Completo -->
+                            <div class="flex items-start gap-3.5">
+                                <div class="w-10 h-10 rounded-xl bg-white/5 border border-white/10 flex items-center justify-center text-cyanbrand-400 shrink-0 mt-0.5">
+                                    <i data-lucide="clock" class="w-5 h-5"></i>
+                                </div>
+                                <div>
+                                    <p class="text-sm font-semibold text-white">Horário de Funcionamento</p>
+                                    <ul class="text-sm text-slate-300 mt-1 space-y-0.5">
+                                        <li><span class="text-slate-400">Segunda a Sexta:</span> 09h00 às 17h30</li>
+                                        <li><span class="text-slate-400">Sábado:</span> 09h00 às 15h00</li>
+                                        <li><span class="text-slate-400">Domingo:</span> Fechado</li>
+                                    </ul>
+                                </div>
+                            </div>
+
+                            <!-- Telefone / WhatsApp -->
+                            <div class="flex items-start gap-3.5">
+                                <div class="w-10 h-10 rounded-xl bg-white/5 border border-white/10 flex items-center justify-center text-whats-500 shrink-0 mt-0.5">
+                                    <i data-lucide="phone" class="w-5 h-5"></i>
+                                </div>
+                                <div>
+                                    <p class="text-sm font-semibold text-white">WhatsApp & Telefone</p>
+                                    <p class="text-sm text-slate-300 mt-0.5">(11) 91003-5152</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="flex flex-col sm:flex-row gap-3">
+                            <a href="https://www.google.com/maps/dir/?api=1&destination=R.+Santa+Ifig%C3%AAnia,+261+-+Centro+Hist%C3%B3rico+de+S%C3%A3o+Paulo,+S%C3%A3o+Paulo+-+SP,+01207-001" 
+                               target="_blank" 
+                               rel="noopener noreferrer"
+                               class="inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-xl bg-white/10 hover:bg-white/15 text-white font-semibold text-sm transition-all">
+                                <i data-lucide="navigation" class="w-4 h-4 text-cyanbrand-400"></i>
+                                Como Chegar
+                            </a>
+                            <a href="https://wa.me/5511910035152"
+                               data-whatsapp-message="Olá Motocell! Estou indo até a loja na Santa Ifigênia."
+                               target="_blank" 
+                               rel="noopener noreferrer"
+                               class="inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-xl bg-whats-500 hover:bg-whats-600 text-slate-950 font-bold text-sm transition-all">
+                                <i data-lucide="message-circle" class="w-4 h-4"></i>
+                                Chamar no WhatsApp
+                            </a>
+                        </div>
+                    </div>
+
+                    <!-- Mapa Interativo Incorporado (Google Maps) -->
+                    <div class="lg:col-span-6 relative min-h-[340px] sm:min-h-[420px] bg-dark-950 border-t lg:border-t-0 lg:border-l border-white/10">
+                        <iframe 
+                            title="Mapa Motocell - R. Santa Ifigênia, 261, São Paulo"
+                            src="https://www.google.com/maps?q=R.+Santa+Ifig%C3%AAnia,+261,+S%C3%A3o+Paulo+-+SP,+01207-001&output=embed"
+                            class="w-full h-full min-h-[340px] sm:min-h-[420px] border-0 filter contrast-105 opacity-90 hover:opacity-100 transition-opacity"
+                            loading="lazy"
+                            title="Mapa da Motocell na R. Santa Ifigênia, 261, São Paulo"
+                            referrerpolicy="no-referrer-when-downgrade">
+                        </iframe>
+                    </div>
+
+                </div>
+            </div>
+        </section>
+
+        <!-- ==================== 9. FAQ INTERATIVO ==================== -->
+        <section id="faq" class="py-16 sm:py-24 border-t border-white/[0.05]">
+            <div class="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8">
+                
+                <div class="text-center mb-12 reveal">
+                    <span class="inline-block px-3.5 py-1 rounded-full bg-white/5 border border-white/10 text-slate-300 text-xs font-bold uppercase tracking-wider mb-4">
+                        Tire suas Dúvidas
+                    </span>
+                    <h2 class="font-display font-bold text-3xl sm:text-4xl text-white">
+                        Perguntas Frequentes
+                    </h2>
+                </div>
+
+                <div class="space-y-3.5 reveal">
+                    
+                    <!-- FAQ 1 -->
+                    <div class="faq-item glass-card rounded-2xl overflow-hidden">
+                        <button type="button" id="faq-trigger-1" aria-expanded="false" aria-controls="faq-answer-1" class="faq-trigger w-full min-h-14 px-6 py-5 text-left flex items-center justify-between gap-4">
+                            <span class="font-display font-semibold text-base text-white">Qual o tempo médio para troca de tela ou bateria?</span>
+                            <i data-lucide="chevron-down" class="faq-chevron w-5 h-5 text-slate-400 transition-transform duration-300 shrink-0"></i>
+                        </button>
+                        <div class="faq-content" id="faq-answer-1" aria-labelledby="faq-trigger-1" aria-hidden="true">
+                            <div class="overflow-hidden">
+                                <p class="px-6 pb-5 text-sm text-slate-400 leading-relaxed">
+                                    A grande maioria das trocas de tela e bateria (tanto Apple quanto Android) é realizada no mesmo dia — muitos modelos ficam prontos em menos de 1 hora. Chame no WhatsApp para confirmar a disponibilidade da peça do seu modelo.
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- FAQ 2 -->
+                    <div class="faq-item glass-card rounded-2xl overflow-hidden">
+                        <button type="button" id="faq-trigger-2" aria-expanded="false" aria-controls="faq-answer-2" class="faq-trigger w-full min-h-14 px-6 py-5 text-left flex items-center justify-between gap-4">
+                            <span class="font-display font-semibold text-base text-white">Os serviços possuem garantia?</span>
+                            <i data-lucide="chevron-down" class="faq-chevron w-5 h-5 text-slate-400 transition-transform duration-300 shrink-0"></i>
+                        </button>
+                        <div class="faq-content" id="faq-answer-2" aria-labelledby="faq-trigger-2" aria-hidden="true">
+                            <div class="overflow-hidden">
+                                <p class="px-6 pb-5 text-sm text-slate-400 leading-relaxed">
+                                    Sim! Todos os reparos realizados na Motocell contam com garantia sobre a peça substituída e a mão de obra, oferecendo total tranquilidade e suporte pós-atendimento.
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- FAQ 3 -->
+                    <div class="faq-item glass-card rounded-2xl overflow-hidden">
+                        <button type="button" id="faq-trigger-3" aria-expanded="false" aria-controls="faq-answer-3" class="faq-trigger w-full min-h-14 px-6 py-5 text-left flex items-center justify-between gap-4">
+                            <span class="font-display font-semibold text-base text-white">Quais formas de pagamento vocês aceitam?</span>
+                            <i data-lucide="chevron-down" class="faq-chevron w-5 h-5 text-slate-400 transition-transform duration-300 shrink-0"></i>
+                        </button>
+                        <div class="faq-content" id="faq-answer-3" aria-labelledby="faq-trigger-3" aria-hidden="true">
+                            <div class="overflow-hidden">
+                                <p class="px-6 pb-5 text-sm text-slate-400 leading-relaxed">
+                                    Aceitamos Cartão de Crédito, Cartão de Débito e pagamentos por Aproximação (NFC), além de PIX e dinheiro diretamente na loja.
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- FAQ 4 -->
+                    <div class="faq-item glass-card rounded-2xl overflow-hidden">
+                        <button type="button" id="faq-trigger-4" aria-expanded="false" aria-controls="faq-answer-4" class="faq-trigger w-full min-h-14 px-6 py-5 text-left flex items-center justify-between gap-4">
+                            <span class="font-display font-semibold text-base text-white">Tem estacionamento próximo ou na loja?</span>
+                            <i data-lucide="chevron-down" class="faq-chevron w-5 h-5 text-slate-400 transition-transform duration-300 shrink-0"></i>
+                        </button>
+                        <div class="faq-content" id="faq-answer-4" aria-labelledby="faq-trigger-4" aria-hidden="true">
+                            <div class="overflow-hidden">
+                                <p class="px-6 pb-5 text-sm text-slate-400 leading-relaxed">
+                                    Sim! Oferecemos estacionamento gratuito (garagem disponível) para que você possa trazer seu aparelho na R. Santa Ifigênia, 261 com muito mais conforto e segurança.
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- FAQ 5 -->
+                    <div class="faq-item glass-card rounded-2xl overflow-hidden">
+                        <button type="button" id="faq-trigger-5" aria-expanded="false" aria-controls="faq-answer-5" class="faq-trigger w-full min-h-14 px-6 py-5 text-left flex items-center justify-between gap-4">
+                            <span class="font-display font-semibold text-base text-white">Preciso agendar para levar meu celular nas Lojas 51 e 52?</span>
+                            <i data-lucide="chevron-down" class="faq-chevron w-5 h-5 text-slate-400 transition-transform duration-300 shrink-0"></i>
+                        </button>
+                        <div class="faq-content" id="faq-answer-5" aria-labelledby="faq-trigger-5" aria-hidden="true">
+                            <div class="overflow-hidden">
+                                <p class="px-6 pb-5 text-sm text-slate-400 leading-relaxed">
+                                    Não é obrigatório agendar! Você pode vir diretamente em nosso horário de atendimento (Seg a Sex das 09h às 17h30 e Sábado das 09h às 15h). Se preferir agilizar, faça o orçamento antes pelo nosso WhatsApp (11) 91003-5152.
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- ==================== 10. FOOTER ==================== -->
+    <footer class="border-t border-white/[0.06] bg-dark-950 py-12">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8 pb-8 border-b border-white/[0.06]">
+                <!-- Marca -->
+                <div>
+                    <div class="flex items-center gap-2 mb-3">
+                        <div class="w-8 h-8 rounded-lg bg-gradient-to-br from-cyanbrand-500 to-indigo-600 flex items-center justify-center text-white">
+                            <i data-lucide="smartphone" class="w-4 h-4"></i>
+                        </div>
+                        <span class="font-display font-bold text-lg text-white">MOTO<span class="text-cyanbrand-500">CELL</span></span>
+                    </div>
+                    <p class="text-xs text-slate-400 leading-relaxed max-w-xs">
+                        Assistência Técnica Especializada Apple e Android. Qualidade, agilidade e transparência no coração da Santa Ifigênia.
+                    </p>
+                </div>
+
+                <!-- Endereço & Horário -->
+                <div class="text-xs text-slate-400 space-y-1.5">
+                    <p class="font-semibold text-white text-sm mb-2">Endereço & Horários</p>
+                    <p>R. Santa Ifigênia, 261 - Lojas 51 e 52</p>
+                    <p>Centro Histórico de São Paulo - SP • CEP 01207-001</p>
+                    <p class="pt-1">Seg a Sex: 09h00 às 17h30 | Sáb: 09h00 às 15h00</p>
+                </div>
+
+                <!-- Contato -->
+                <div class="text-xs text-slate-400 space-y-2">
+                    <p class="font-semibold text-white text-sm mb-2">Atendimento</p>
+                    <a href="https://wa.me/5511910035152" data-whatsapp-message="Olá Motocell! Vim pelo site." target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 text-whats-500 hover:text-emerald-400 font-semibold text-sm">
+                        <i data-lucide="message-circle" class="w-4 h-4"></i>
+                        (11) 91003-5152
+                    </a>
+                    <p>Avaliação 4,7 ★ (427 avaliações no Google)</p>
+                </div>
+            </div>
+
+            <div class="pt-6 flex flex-col sm:flex-row items-center justify-between gap-4 text-[11px] text-slate-500">
+                <p>© <span id="current-year"></span> Motocell — Assistência Técnica Apple e Android. Todos os direitos reservados.</p>
+                <div class="flex items-center gap-4">
+                    <a href="#servicos" class="hover:text-slate-300">Serviços</a>
+                    <a href="#orcamento" class="hover:text-slate-300">Orçamento</a>
+                    <a href="#localizacao" class="hover:text-slate-300">Localização</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- ==================== BOTÃO FLUTUANTE WHATSAPP ==================== -->
+    <div class="fixed bottom-5 right-5 z-40 group flex items-center gap-3">
+        <span class="hidden sm:inline-block px-3.5 py-2 rounded-xl bg-dark-900/95 border border-white/10 text-xs font-semibold text-white shadow-xl opacity-0 group-hover:opacity-100 translate-x-2 group-hover:translate-x-0 transition-all pointer-events-none">
+            Fale com a Motocell
+        </span>
+        <a href="https://wa.me/5511910035152"
+           target="_blank"
+           rel="noopener noreferrer"
+           aria-label="Falar no WhatsApp"
+           data-whatsapp-message="Olá Motocell! Vim pelo site e gostaria de um orçamento."
+           data-toast="Abrindo WhatsApp da Motocell..."
+           class="relative w-14 h-14 rounded-full bg-whats-500 hover:bg-whats-600 text-slate-950 flex items-center justify-center shadow-2xl shadow-whats-500/40 hover:scale-105 transition-transform">
+            <span class="absolute inset-0 rounded-full bg-whats-500 animate-ping opacity-25 pointer-events-none"></span>
+            <i data-lucide="message-circle" class="w-7 h-7 relative z-10"></i>
+        </a>
+    </div>
+
+    <!-- ==================== TOAST NOTIFICATION ==================== -->
+    <div id="toast" role="status" aria-live="polite" class="fixed bottom-6 left-1/2 -translate-x-1/2 z-50 px-5 py-3 rounded-2xl bg-dark-900 border border-cyanbrand-500/40 text-white text-sm font-medium shadow-2xl flex items-center gap-2.5 opacity-0 translate-y-4 pointer-events-none transition-all duration-300">
+        <i data-lucide="check-circle-2" class="w-4 h-4 text-whats-500 shrink-0"></i>
+        <span id="toast-text">Ação concluída!</span>
+    </div>
+
+    <!-- ==================== SCRIPTS INTERATIVOS ==================== -->
+    <script>
+        (() => {
+            'use strict';
+
+            const WHATSAPP_URL = 'https://wa.me/5511910035152';
+            const ADDRESS = 'R. Santa Ifigênia, 261 - Lojas 51 e 52';
+            const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+            const select = (selector, root = document) => root.querySelector(selector);
+            const selectAll = (selector, root = document) => [...root.querySelectorAll(selector)];
+            const toast = select('#toast');
+            const toastText = select('#toast-text');
+            let toastTimeout;
+
+            function showToast(message) {
+                toastText.textContent = message;
+                toast.classList.remove('opacity-0', 'translate-y-4', 'pointer-events-none');
+                window.clearTimeout(toastTimeout);
+                toastTimeout = window.setTimeout(() => {
+                    toast.classList.add('opacity-0', 'translate-y-4', 'pointer-events-none');
+                }, 3200);
+            }
+
+            if (window.lucide) {
+                window.lucide.createIcons();
+            }
+            select('#current-year').textContent = new Date().getFullYear();
+
+            selectAll('a[data-whatsapp-message]').forEach(link => {
+                link.href = `${WHATSAPP_URL}?text=${encodeURIComponent(link.dataset.whatsappMessage)}`;
+            });
+
+            function updateStoreStatus() {
+                const statusText = select('#status-text');
+                const statusPing = select('#status-ping');
+                const statusCircle = select('#status-circle');
+
+                try {
+                    const parts = new Intl.DateTimeFormat('en-US', {
+                        timeZone: 'America/Sao_Paulo',
+                        weekday: 'short',
+                        hour: '2-digit',
+                        minute: '2-digit',
+                        hourCycle: 'h23'
+                    }).formatToParts(new Date());
+                    const values = Object.fromEntries(parts.map(({ type, value }) => [type, value]));
+                    const totalMinutes = Number(values.hour) * 60 + Number(values.minute);
+                    const weekday = values.weekday;
+                    const isWeekday = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri'].includes(weekday);
+                    const isOpen = (isWeekday && totalMinutes >= 540 && totalMinutes < 1050)
+                        || (weekday === 'Sat' && totalMinutes >= 540 && totalMinutes < 900);
+
+                    statusText.textContent = isOpen ? 'Aberto agora' : 'Fechado no momento';
+                    statusText.className = isOpen ? 'text-whats-500' : 'text-rose-400';
+                    statusPing.className = isOpen
+                        ? 'animate-ping absolute inline-flex h-full w-full rounded-full bg-whats-500 opacity-75'
+                        : 'hidden';
+                    statusCircle.className = isOpen
+                        ? 'relative inline-flex rounded-full h-2.5 w-2.5 bg-whats-500'
+                        : 'relative inline-flex rounded-full h-2.5 w-2.5 bg-rose-500';
+                } catch (error) {
+                    statusText.textContent = 'Horário indisponível';
+                    statusText.className = 'text-amber-300';
+                    statusPing.className = 'hidden';
+                    statusCircle.className = 'relative inline-flex rounded-full h-2.5 w-2.5 bg-amber-400';
+                }
+            }
+
+            updateStoreStatus();
+            window.setInterval(updateStoreStatus, 60000);
+
+            const menuToggle = select('#menu-toggle');
+            const mobileMenu = select('#mobile-menu');
+            const iconMenu = select('#icon-menu');
+            const iconClose = select('#icon-close');
+            let isMenuOpen = false;
+
+            function setMobileMenuOpen(open) {
+                isMenuOpen = open;
+                menuToggle.setAttribute('aria-expanded', String(open));
+                menuToggle.setAttribute('aria-label', open ? 'Fechar menu' : 'Abrir menu');
+                mobileMenu.setAttribute('aria-hidden', String(!open));
+                mobileMenu.toggleAttribute('inert', !open);
+                mobileMenu.style.maxHeight = open ? `${mobileMenu.scrollHeight}px` : '0px';
+                mobileMenu.style.opacity = open ? '1' : '0';
+                iconMenu.classList.toggle('hidden', open);
+                iconClose.classList.toggle('hidden', !open);
+            }
+
+            menuToggle.addEventListener('click', () => setMobileMenuOpen(!isMenuOpen));
+            selectAll('.mobile-link', mobileMenu).forEach(link => {
+                link.addEventListener('click', () => setMobileMenuOpen(false));
+            });
+            window.matchMedia('(min-width: 768px)').addEventListener('change', event => {
+                if (event.matches && isMenuOpen) setMobileMenuOpen(false);
+            });
+
+            if (!prefersReducedMotion && window.matchMedia('(hover: hover) and (pointer: fine)').matches) {
+                selectAll('.spotlight-card').forEach(card => {
+                    card.addEventListener('pointermove', event => {
+                        const rect = card.getBoundingClientRect();
+                        card.style.setProperty('--mouse-x', `${event.clientX - rect.left}px`);
+                        card.style.setProperty('--mouse-y', `${event.clientY - rect.top}px`);
+                    });
+                });
+            }
+
+            const revealItems = selectAll('.reveal');
+            if ('IntersectionObserver' in window && !prefersReducedMotion) {
+                const revealObserver = new IntersectionObserver(entries => {
+                    entries.forEach(entry => {
+                        if (entry.isIntersecting) {
+                            entry.target.classList.add('active');
+                            revealObserver.unobserve(entry.target);
+                        }
+                    });
+                }, { threshold: 0.1, rootMargin: '0px 0px -30px 0px' });
+                revealItems.forEach(item => revealObserver.observe(item));
+            } else {
+                revealItems.forEach(item => item.classList.add('active'));
+            }
+
+            const counters = selectAll('.counter');
+            function setCounterValue(counter, value) {
+                const decimals = Number(counter.dataset.decimals);
+                counter.textContent = decimals
+                    ? value.toFixed(decimals).replace('.', ',')
+                    : Math.floor(value).toLocaleString('pt-BR');
+            }
+
+            function animateCounters() {
+                counters.forEach(counter => {
+                    const target = Number(counter.dataset.target);
+                    if (prefersReducedMotion) {
+                        setCounterValue(counter, target);
+                        return;
+                    }
+
+                    const duration = 1500;
+                    const startTime = performance.now();
+                    const frame = now => {
+                        const progress = Math.min((now - startTime) / duration, 1);
+                        const eased = 1 - Math.pow(1 - progress, 3);
+                        setCounterValue(counter, target * eased);
+                        if (progress < 1) {
+                            requestAnimationFrame(frame);
+                        } else {
+                            setCounterValue(counter, target);
+                        }
+                    };
+                    requestAnimationFrame(frame);
+                });
+            }
+
+            const statsSection = select('#stats-section');
+            if (statsSection && 'IntersectionObserver' in window && !prefersReducedMotion) {
+                const statsObserver = new IntersectionObserver(entries => {
+                    if (entries.some(entry => entry.isIntersecting)) {
+                        animateCounters();
+                        statsObserver.disconnect();
+                    }
+                }, { threshold: 0.3 });
+                statsObserver.observe(statsSection);
+            } else {
+                animateCounters();
+            }
+
+            let selectedBrand = 'Apple / iPhone';
+            let selectedService = 'Troca de Tela';
+            const brandButtons = selectAll('#brand-options [data-brand]');
+            const serviceButtons = selectAll('#service-options [data-service]');
+            const modelInput = select('#model-input');
+            const observationInput = select('#obs-input');
+            const messagePreview = select('#message-preview');
+            const whatsappSubmit = select('#whatsapp-submit-btn');
+
+            function updateBudgetMessage() {
+                const model = modelInput.value.trim();
+                const observation = observationInput.value.trim();
+                const modelLine = model ? `\n📱 *Modelo:* ${model}` : '';
+                const observationLine = observation ? `\n📝 *Obs:* ${observation}` : '';
+                const message = `Olá Motocell! Vim pelo site e gostaria de um orçamento:\n\n🏷️ *Marca:* ${selectedBrand}\n🔧 *Serviço:* ${selectedService}${modelLine}${observationLine}\n\nPodem me passar o valor e o prazo de reparo?`;
+
+                messagePreview.textContent = message;
+                whatsappSubmit.href = `${WHATSAPP_URL}?text=${encodeURIComponent(message)}`;
+            }
+
+            function setSelectedOption(buttons, selectedButton) {
+                buttons.forEach(button => {
+                    const selected = button === selectedButton;
+                    button.classList.toggle('selected', selected);
+                    button.setAttribute('aria-pressed', String(selected));
+                });
+            }
+
+            brandButtons.forEach(button => {
+                button.addEventListener('click', () => {
+                    selectedBrand = button.dataset.brand;
+                    setSelectedOption(brandButtons, button);
+                    updateBudgetMessage();
+                });
+            });
+
+            serviceButtons.forEach(button => {
+                button.addEventListener('click', () => {
+                    selectedService = button.dataset.service;
+                    setSelectedOption(serviceButtons, button);
+                    updateBudgetMessage();
+                });
+            });
+
+            modelInput.addEventListener('input', updateBudgetMessage);
+            observationInput.addEventListener('input', updateBudgetMessage);
+
+            selectAll('[data-select-service]').forEach(button => {
+                button.addEventListener('click', () => {
+                    const serviceButton = serviceButtons.find(option => option.dataset.service === button.dataset.selectService);
+                    if (!serviceButton) return;
+
+                    selectedService = serviceButton.dataset.service;
+                    setSelectedOption(serviceButtons, serviceButton);
+                    updateBudgetMessage();
+                    select('#orcamento').scrollIntoView({
+                        behavior: prefersReducedMotion ? 'auto' : 'smooth',
+                        block: 'center'
+                    });
+                    showToast(`Serviço "${selectedService}" selecionado!`);
+                });
+            });
+
+            async function copyAddress() {
+                let copied = false;
+                try {
+                    if (navigator.clipboard && window.isSecureContext) {
+                        await navigator.clipboard.writeText(ADDRESS);
+                        copied = true;
+                    }
+                } catch (error) {
+                    copied = false;
+                }
+
+                if (!copied) {
+                    const temporaryInput = document.createElement('textarea');
+                    temporaryInput.value = ADDRESS;
+                    temporaryInput.setAttribute('readonly', '');
+                    temporaryInput.style.position = 'fixed';
+                    temporaryInput.style.opacity = '0';
+                    temporaryInput.style.pointerEvents = 'none';
+                    document.body.appendChild(temporaryInput);
+                    temporaryInput.select();
+                    temporaryInput.setSelectionRange(0, temporaryInput.value.length);
+
+                    try {
+                        copied = document.execCommand('copy');
+                    } catch (error) {
+                        copied = false;
+                    } finally {
+                        temporaryInput.remove();
+                    }
+                }
+
+                showToast(copied
+                    ? 'Endereço copiado: R. Santa Ifigênia, 261 - Lojas 51 e 52'
+                    : `Não foi possível copiar. Endereço: ${ADDRESS}`);
+            }
+
+            select('[data-copy-address]').addEventListener('click', copyAddress);
+
+            selectAll('.faq-trigger').forEach(trigger => {
+                trigger.addEventListener('click', () => {
+                    const item = trigger.closest('.faq-item');
+                    const shouldOpen = !item.classList.contains('open');
+
+                    selectAll('.faq-item').forEach(faqItem => {
+                        const faqTrigger = select('.faq-trigger', faqItem);
+                        const answer = select('.faq-content', faqItem);
+                        const isOpen = faqItem === item && shouldOpen;
+                        faqItem.classList.toggle('open', isOpen);
+                        faqTrigger.setAttribute('aria-expanded', String(isOpen));
+                        answer.setAttribute('aria-hidden', String(!isOpen));
+                    });
+                });
+            });
+
+            document.addEventListener('click', event => {
+                const target = event.target instanceof Element ? event.target : null;
+                const link = target && target.closest('a[data-whatsapp-message], a[data-toast]');
+                if (!link) return;
+
+                const message = link.dataset.toast || 'Abrindo WhatsApp da Motocell...';
+                showToast(message);
+            });
+
+            updateBudgetMessage();
+        })();
+    </script>
+</body>
+</html>
